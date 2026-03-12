@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="TAKHTITAW">
+<title>TAKHTITAW 👑</title>
+<link rel="manifest" href="data:application/json,{&quot;name&quot;:&quot;TAKHTITAW&quot;,&quot;short_name&quot;:&quot;TAKHTITAW&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;%230a0a0f&quot;,&quot;theme_color&quot;:&quot;%23c9a84c&quot;,&quot;icons&quot;:[{&quot;src&quot;:&quot;data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>&quot;,&quot;sizes&quot;:&quot;any&quot;,&quot;type&quot;:&quot;image/svg+xml&quot;}]}">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#c9a84c; --gold-l:#f0d080; --dark:#0a0a0f; --dark2:#111118; --dark3:#1a1a25;
+  --text:#e8e0d0; --dim:#9a8f80; --green:#27ae60; --blue:#2980b9; --purple:#8e44ad; --red:#c0392b;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--dark);color:var(--text);font-family:'Cairo',sans-serif;overflow-x:hidden;}
+
+/* TABS */
+.tabs{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.97);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(201,168,76,0.2);display:flex;overflow-x:auto;padding:0 8px;}
+.tab{padding:13px 15px;cursor:pointer;white-space:nowrap;font-size:0.82rem;color:var(--dim);
+  border-bottom:3px solid transparent;transition:all 0.3s;flex-shrink:0;}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+
+/* PAGES */
+.page{display:none;padding:15px;max-width:900px;margin:0 auto;}
+.page.active{display:block;}
+
+/* COMMON */
+.sec{font-size:1.2rem;font-weight:900;color:var(--gold-l);margin:25px 0 12px;padding-bottom:8px;
+  border-bottom:1px solid rgba(201,168,76,0.2);}
+.card{background:var(--dark2);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;margin-bottom:12px;}
+.card:hover{border-color:rgba(201,168,76,0.25);}
+.info{font-size:0.8rem;padding:8px 12px;border-radius:8px;margin-bottom:12px;}
+
+/* SCHEDULE SLOTS */
+.slot{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center;
+  padding:9px 12px;background:rgba(255,255,255,0.03);border-radius:8px;margin-bottom:6px;border-right:3px solid transparent;}
+.slot.am{border-color:#f39c12;}.slot.pm{border-color:#3498db;}.slot.ev{border-color:#8e44ad;}.slot.nt{border-color:#445566;}
+.st{font-size:0.78rem;color:var(--gold);font-weight:700;text-align:center;}
+.sa{font-size:0.85rem;}
+
+/* SUB TABS */
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px;}
+.stab{padding:8px 12px;border-radius:8px;cursor:pointer;font-size:0.8rem;font-family:Cairo;
+  border:none;transition:all 0.2s;flex:1;min-width:80px;}
+.stab:hover{opacity:0.85;}
+.stab.sa-r{background:rgba(201,168,76,0.2);color:var(--gold);border:1px solid rgba(201,168,76,0.4);}
+.stab.sa-s{background:rgba(41,128,185,0.2);color:#3498db;border:1px solid rgba(41,128,185,0.4);}
+.stab.sa-z{background:rgba(142,68,173,0.2);color:#9b59b6;border:1px solid rgba(142,68,173,0.4);}
+.stab.sa-h{background:rgba(39,174,96,0.2);color:#2ecc71;border:1px solid rgba(39,174,96,0.3);}
+.stab.active-stab{filter:brightness(1.4);box-shadow:0 0 12px rgba(201,168,76,0.3);}
+
+/* TASKS */
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px;margin-top:10px;}
+.task{display:flex;align-items:flex-start;gap:7px;font-size:0.82rem;color:var(--dim);
+  padding:7px 10px;background:rgba(255,255,255,0.03);border-radius:7px;line-height:1.4;}
+
+/* CHECKLIST */
+.chk-item{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:9px;
+  cursor:pointer;transition:all 0.2s;margin-bottom:6px;border:1px solid rgba(255,255,255,0.05);}
+.chk-item.done{background:rgba(39,174,96,0.1);border-color:rgba(39,174,96,0.25);}
+.chk-item:not(.done){background:rgba(255,255,255,0.03);}
+.chk-circle{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.7rem;transition:all 0.2s;}
+.chk-item.done .chk-circle{background:#27ae60;border-color:#27ae60;color:#fff;}
+.chk-label{font-size:0.85rem;flex:1;}
+.chk-item.done .chk-label{color:var(--text);}
+.chk-cat{font-size:0.68rem;padding:2px 7px;background:rgba(255,255,255,0.05);border-radius:10px;color:var(--dim);}
+
+/* PROGRESS */
+.prog{height:6px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;margin:6px 0;}
+.prog-f{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));border-radius:3px;transition:width 0.5s;}
+
+/* LOG */
+.log-row{display:flex;gap:7px;margin-bottom:10px;}
+.linput{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:var(--text);
+  padding:9px 11px;border-radius:8px;font-family:Cairo;font-size:0.85rem;}
+.linput:focus{outline:none;border-color:rgba(201,168,76,0.4);}
+.log-item{display:flex;justify-content:space-between;align-items:flex-start;padding:9px 12px;
+  background:rgba(255,255,255,0.03);border-radius:8px;border-right:3px solid var(--gold);margin-bottom:6px;}
+.ldel{background:none;border:none;color:rgba(255,255,255,0.2);cursor:pointer;font-size:1.1rem;padding:0 4px;}
+.ldel:hover{color:#e74c3c;}
+
+/* TRACKER */
+.tr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.tr-box{background:var(--dark2);border:1px solid rgba(201,168,76,0.2);border-radius:12px;padding:18px;text-align:center;}
+.tr-num{font-size:2.2rem;font-weight:900;color:var(--gold);}
+.tr-lbl{font-size:0.78rem;color:var(--dim);margin-bottom:12px;}
+.btn-row{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;}
+.btn{padding:8px 13px;border-radius:7px;border:none;cursor:pointer;font-family:Cairo;font-size:0.82rem;}
+.btn-g{background:rgba(39,174,96,0.2);border:1px solid rgba(39,174,96,0.4);color:#2ecc71;}
+.btn-r{background:rgba(192,57,43,0.2);border:1px solid rgba(192,57,43,0.4);color:#e74c3c;}
+.btn-gold{background:rgba(201,168,76,0.2);border:1px solid rgba(201,168,76,0.4);color:var(--gold);}
+
+/* OCCASIONS */
+.occ{display:flex;gap:12px;align-items:center;padding:12px 15px;background:var(--dark2);
+  border-radius:10px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.06);}
+.occ-i{font-size:1.6rem;flex-shrink:0;}
+.occ-n{font-weight:700;font-size:0.9rem;}
+.occ-d{font-size:0.78rem;color:var(--dim);margin-top:2px;}
+
+/* PHASE BARS */
+.ph{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:11px;margin-bottom:8px;}
+.ph1{background:rgba(39,174,96,0.12);border:1px solid rgba(39,174,96,0.3);}
+.ph2{background:rgba(41,128,185,0.12);border:1px solid rgba(41,128,185,0.3);}
+.ph3{background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);}
+.ph4{background:rgba(192,57,43,0.12);border:1px solid rgba(192,57,43,0.3);}
+.ph .ic{font-size:2rem;flex-shrink:0;}
+.ph h3{font-size:0.95rem;font-weight:700;}
+.ph p{font-size:0.78rem;color:var(--dim);margin-top:2px;}
+
+/* HERO */
+.hero{text-align:center;padding:40px 15px 20px;}
+.hero h1{font-size:clamp(1.6rem,5vw,3rem);font-weight:900;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.3;margin-bottom:8px;}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0;}
+.stat{background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);border-radius:10px;padding:10px 16px;text-align:center;}
+.stat-n{font-size:1.4rem;font-weight:900;color:var(--gold);}
+.stat-l{font-size:0.72rem;color:var(--dim);}
+
+/* DAY CARD */
+.day-card{background:var(--dark2);border:1px solid rgba(255,255,255,0.07);border-radius:11px;padding:14px;margin-bottom:10px;}
+.day-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.day-nm{font-weight:700;color:var(--gold);font-size:0.9rem;}
+.badge{font-size:0.68rem;padding:3px 9px;border-radius:15px;}
+.bg{background:rgba(39,174,96,0.2);color:#2ecc71;border:1px solid rgba(39,174,96,0.3);}
+.bb{background:rgba(41,128,185,0.2);color:#3498db;border:1px solid rgba(41,128,185,0.3);}
+.bgold{background:rgba(201,168,76,0.2);color:var(--gold);border:1px solid rgba(201,168,76,0.3);}
+.bred{background:rgba(192,57,43,0.2);color:#e74c3c;border:1px solid rgba(192,57,43,0.3);}
+.bpur{background:rgba(142,68,173,0.2);color:#9b59b6;border:1px solid rgba(142,68,173,0.3);}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:500px){.tr-grid{grid-template-columns:1fr;}.stab{min-width:60px;font-size:0.72rem;}}
+</style>
+</head>
+<body>
+
+<div class="tabs">
+  <div class="tab active" onclick="go('home')">👑 الرئيسية</div>
+  <div class="tab" onclick="go('structure')">🗺️ الهيكل</div>
+  <div class="tab" onclick="go('needs')">🍽️ احتياجات</div>
+  <div class="tab" onclick="go('occasions')">📅 مناسبات</div>
+  <div class="tab" onclick="go('tracker')">🕌 ديون دينية</div>
+  <div class="tab" onclick="go('diary')">✅ مهامي</div>
+  <div class="tab" onclick="go('warda')">🌹 وردة</div>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <!-- AUTH BAR -->
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 15px;background:rgba(201,168,76,0.06);border-bottom:1px solid rgba(201,168,76,0.15);margin:-15px -15px 15px;gap:8px;flex-wrap:wrap;">
+    <div id="authInfo" style="font-size:0.75rem;color:var(--dim);flex:1;">⚠️ غير مسجل — البيانات محلية</div>
+    <div style="display:flex;gap:6px;">
+      <button id="installBtn" onclick="installApp()" class="btn" style="display:none;padding:6px 10px;font-size:0.72rem;background:rgba(46,204,113,0.15);border:1px solid rgba(46,204,113,0.3);color:#2ecc71;border-radius:8px;">📲 ثبّت</button>
+      <button id="authBtn" onclick="toggleAuth()" class="btn btn-gold" style="padding:6px 12px;font-size:0.75rem;">🔑 تسجيل دخول</button>
+    </div>
+  </div>
+  <div class="hero">
+    <div style="font-size:65px;animation:float 3s ease-in-out infinite;">👑</div>
+    <h1>خطة المهدي الكاملة<br>ASHJI SHADOW 🦇</h1>
+    <p style="color:var(--dim);font-size:0.88rem;">8 مارس 2026 — كربلاء</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-n" id="todayPts">0</div><div class="stat-l">نقطة اليوم ⭐</div></div>
+      <div class="stat"><div class="stat-n">15</div><div class="stat-l">عمرك</div></div>
+      <div class="stat"><div class="stat-n">17-18</div><div class="stat-l">عمر الزواج</div></div>
+      <div class="stat"><div class="stat-n">🔥</div><div class="stat-l">ليلة الدخلة</div></div>
+    </div>
+  </div>
+  <div class="sec">📜 قوانين المهدي الثابتة</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:25px;">
+    <div class="card"><div class="task"><span>🚫</span>بدون إباحية أو عادة سرية</div></div>
+    <div class="card"><div class="task"><span>💪</span>رياضة يومية بدون استثناء</div></div>
+    <div class="card"><div class="task"><span>💰</span>وفر جزء من كل مبلغ</div></div>
+    <div class="card"><div class="task"><span>📖</span>تعلم شي جديد كل يوم</div></div>
+    <div class="card"><div class="task"><span>🕌</span>صلاة ولا تتركها أبداً</div></div>
+    <div class="card"><div class="task"><span>🎯</span>هدف واحد كل يوم</div></div>
+    <div class="card"><div class="task"><span>❤️</span>احترم أهلك وكاظم ونرجس</div></div>
+    <div class="card"><div class="task"><span>👑</span>أنت ابن الحسين، تصرف بكرامة</div></div>
+  </div>
+</div>
+
+<!-- STRUCTURE -->
+<div class="page" id="page-structure">
+  <div class="sec">🦇 مسار ASHJI SHADOW</div>
+
+  <!-- Structure Sub Tabs -->
+  <div class="stabs" style="margin-bottom:15px;flex-wrap:wrap;gap:5px;">
+    <button class="stab sa-r active-stab" onclick="showStr('ashji')">🦇 ASHJI</button>
+    <button class="stab sa-s" onclick="showStr('langs')">🌍 اللغات</button>
+    <button class="stab sa-z" onclick="showStr('digital')">📱 رقمي</button>
+    <button class="stab sa-h" onclick="showStr('body')">💪 الجسم</button>
+    <button class="stab sa-r" onclick="showStr('expenses')">💸 المصروف</button>
+    <button class="stab sa-s" onclick="showStr('life')">💍 الحياة</button>
+  </div>
+
+  <!-- ASHJI SHADOW TAB -->
+  <div id="str-ashji">
+
+  <div style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);border-radius:11px;padding:13px;margin-bottom:15px;font-size:0.82rem;color:var(--dim);line-height:1.9;">
+    💰 <strong style="color:#2ecc71;">الدخل</strong> من قناة القطط + قناة القطط فقط<br>
+    🚗 <strong style="color:#e74c3c;">Lykan HyperSport</strong> — الهدف النهائي (+3 مليون دولار)
+  </div>
+
+  <!-- PHASE 0 -->
+  <div class="ph ph1"><div class="ic">🌱</div><div><h3>المرحلة 0 — الأساس</h3><p>2026 | عمرك 15-16</p></div></div>
+  <div class="card" style="margin-bottom:15px;">
+    <div style="font-size:0.75rem;color:var(--gold);margin-bottom:8px;font-weight:700;">⚡ التقنية</div>
+    <div class="tasks">
+      <div class="task"><span>🐱</span>قناة LionPurr — نشر منتظم</div>
+      
+    </div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="ph ph2"><div class="ic">🚁</div><div><h3>المرحلة 1 — البناء</h3><p>2027 | عمرك 16-17</p></div></div>
+  <div class="card" style="margin-bottom:15px;">
+    <div style="font-size:0.75rem;color:#3498db;margin-bottom:8px;font-weight:700;">⚡ التقنية</div>
+    <div class="tasks">
+      <div class="task"><span>🚁</span>أول درون بسيط من الصفر</div>
+      <div class="task"><span>📡</span>أنظمة تواصل لاسلكي — RF + WiFi</div>
+      <div class="task"><span>🖨️</span>طباعة ثلاثية أبعاد لقطع حقيقية</div>
+      <div class="task"><span>💻</span>C++ متوسط + MicroPython</div>
+      
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="ph ph3"><div class="ic">🦇</div><div><h3>المرحلة 2 — ASHJI SHADOW يولد</h3><p>2028 | عمرك 17-18</p></div></div>
+  <div class="card" style="margin-bottom:15px;">
+    <div style="font-size:0.75rem;color:var(--gold);margin-bottom:8px;font-weight:700;">⚡ التقنية</div>
+    <div class="tasks">
+      <div class="task"><span>🛡️</span>نظام دفاع منزلي — Raspberry Pi + كاميرات</div>
+      <div class="task"><span>👘</span>العباية المبردة — أول نموذج Peltier</div>
+      <div class="task"><span>🦇</span>هيكل بدلة ASHJI SHADOW — أول نموذج</div>
+      <div class="task"><span>🚁</span>مسيرات متطورة — كاميرا + تحكم</div>
+      
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="ph ph4"><div class="ic">👑</div><div><h3>المرحلة 3 — الاحتراف</h3><p>2029-2030 | عمرك 18-20</p></div></div>
+  <div class="card" style="margin-bottom:15px;">
+    <div class="tasks">
+      <div class="task"><span>🚁</span>مسيرات حربية متقدمة</div>
+      <div class="task"><span>🦇</span>بدلة ASHJI SHADOW كاملة — حركة + حماية + تواصل</div>
+      <div class="task"><span>🔐</span>اختراق وحماية — لما تجي لابتوب</div>
+      <div class="task"><span>💰</span>دخل كبير من مشاريع تقنية</div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div style="background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(192,57,43,0.15));border:1px solid rgba(201,168,76,0.4);border-radius:12px;padding:16px;margin-bottom:8px;">
+    <div style="font-size:1.1rem;font-weight:900;color:var(--gold);margin-bottom:10px;">🏰 المرحلة 4 — الإمبراطورية | 20+ سنة</div>
+    <div class="tasks">
+      <div class="task"><span>🏰</span>بناء القصر</div>
+      <div class="task"><span>🚗</span>Lykan HyperSport — سيارة الأحلام</div>
+      <div class="task"><span>🦇</span>ASHJI SHADOW — مكتمل</div>
+      <div class="task"><span>👑</span>حرية كاملة</div>
+    </div>
+  </div>
+  </div><!-- end str-ashji -->
+
+  <!-- DIGITAL TAB -->
+  <div id="str-digital" style="display:none;">
+    <div style="font-size:0.82rem;color:var(--dim);margin-bottom:12px;">كلشي تسويه بالهاتف الحين بدون فلوس 💪</div>
+
+    <div class="ph ph1"><div class="ic">🐱</div><div><h3>قناة LionPurr</h3><p>الحين — الدخل الوحيد</p></div></div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="tasks">
+        <div class="task"><span>📱</span>شورت قطط يومي — CapCut</div>
+        <div class="task"><span>🎯</span>هاشتاقات إنجليزية فقط</div>
+        <div class="task"><span>⏰</span>انشر 4 ظهر = 9 صبح EST</div>
+        <div class="task"><span>💰</span>بعد 1000 مشترك = أرباح</div>
+      </div>
+      <div style="margin-top:8px;padding:8px;background:rgba(39,174,96,0.1);border-radius:8px;font-size:0.78rem;color:#2ecc71;">
+        ✅ 1 مقطع — 106 مشاهدة 🔥
+      </div>
+    </div>
+
+    <div class="ph ph2"><div class="ic">🌐</div><div><h3>مواقع لزبائن</h3><p>بعد تتعلم JS</p></div></div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="tasks">
+        <div class="task"><span>🎯</span>موقع بسيط = 10-30$</div>
+        <div class="task"><span>⚡</span>موقع + JS = 30-100$</div>
+        <div class="task"><span>🔄</span>اشتراك شهري = دخل ثابت</div>
+        <div class="task"><span>📋</span>اسأل الزبون شو يريد</div>
+      </div>
+    </div>
+
+    <div class="ph ph3"><div class="ic">🎮</div><div><h3>ألعاب بسيطة</h3><p>بعد JavaScript</p></div></div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="tasks">
+        <div class="task"><span>🎮</span>لعبة HTML5 بسيطة بالمتصفح</div>
+        <div class="task"><span>📱</span>MIT App Inventor — بدون كود</div>
+        <div class="task"><span>🏪</span>نشر بـ Google Play مجاناً</div>
+      </div>
+      <div style="margin-top:8px;padding:8px;background:rgba(231,76,60,0.1);border-radius:8px;font-size:0.78rem;color:#e74c3c;">
+        ⚠️ تحتاج تتعلم JS أول — مو الحين
+      </div>
+    </div>
+
+    <div class="ph ph4"><div class="ic">🤖</div><div><h3>بوتات + ذكاء اصطناعي</h3><p>2027+ بعد Python</p></div></div>
+    <div class="card">
+      <div class="tasks">
+        <div class="task"><span>🤖</span>بوت تيليغرام مخصص</div>
+        <div class="task"><span>🧠</span>أدوات ذكاء اصطناعي</div>
+        <div class="task"><span>💰</span>تبيع بوتات لزبائن</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LANGUAGES TAB -->
+  <div id="str-langs" style="display:none;">
+    <div class="stabs" style="margin-bottom:12px;">
+      <button class="stab sa-r active-stab" onclick="showLang('human')">🌍 حياتية</button>
+      <button class="stab sa-s" onclick="showLang('code')">💻 برمجية</button>
+    </div>
+
+    <!-- HUMAN LANGUAGES -->
+    <div id="lang-human">
+    <div class="ph ph1"><div class="ic">🇮🇷</div><div><h3>فارسية — الأولى</h3><p>الحين</p></div></div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="tasks">
+        <div class="task"><span>1️⃣</span>الأبجدية — 32 حرف</div>
+        <div class="task"><span>2️⃣</span>500 كلمة أساسية</div>
+        <div class="task"><span>3️⃣</span>محادثة بسيطة</div>
+        <div class="task"><span>4️⃣</span>سفر إيران</div>
+      </div>
+    </div>
+    <div class="ph ph2"><div class="ic">🇷🇺</div><div><h3>روسية — الثانية</h3><p>2027+</p></div></div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="tasks">
+        <div class="task"><span>1️⃣</span>الأبجدية السيريلية</div>
+        <div class="task"><span>2️⃣</span>500 كلمة + قواعد</div>
+        <div class="task"><span>3️⃣</span>محادثة ← احتراف</div>
+      </div>
+    </div>
+    <div class="ph ph3"><div class="ic">🇬🇧</div><div><h3>إنجليزية — الثالثة</h3><p>2028+</p></div></div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="tasks">
+        <div class="task"><span>1️⃣</span>تقوية الأساس</div>
+        <div class="task"><span>2️⃣</span>محادثة ← احتراف</div>
+      </div>
+    </div>
+    <div class="ph ph4"><div class="ic">🇪🇸</div><div><h3>إسبانية — الرابعة</h3><p>2029+</p></div></div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="tasks"><div class="task"><span>🎯</span>500 كلمة ← احتراف</div></div>
+    </div>
+    <div style="background:rgba(201,168,76,0.08);border-radius:10px;padding:10px;">
+      <div style="font-weight:700;color:var(--gold);">🇯🇵 يابانية — الأخيرة | 2030+</div>
+    </div>
+    </div>
+
+    <!-- CODE LANGUAGES -->
+    <div id="lang-code" style="display:none;">
+    <div style="font-size:0.8rem;color:var(--dim);margin-bottom:10px;">لغات تستخدمها بالهاتف الحين 💪</div>
+    <div class="ph ph1"><div class="ic">🌐</div><div><h3>HTML/CSS — الأولى</h3><p>الحين — عندك خبرة منها</p></div></div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="tasks">
+        <div class="task"><span>✅</span>الملف هذا مثال حي</div>
+        <div class="task"><span>💰</span>تبيع موقع بسيط 10-30$</div>
+        <div class="task"><span>🎯</span>تعلم أكثر = سعر أعلى</div>
+      </div>
+    </div>
+    <div class="ph ph2"><div class="ic">⚡</div><div><h3>JavaScript — الثانية</h3><p>بعد HTML</p></div></div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="tasks">
+        <div class="task"><span>1️⃣</span>متغيرات + شروط + حلقات</div>
+        <div class="task"><span>2️⃣</span>تفاعل مع HTML</div>
+        <div class="task"><span>3️⃣</span>تطبيقات ويب كاملة</div>
+      </div>
+    </div>
+    <div class="ph ph3"><div class="ic">🐍</div><div><h3>Python — الثالثة</h3><p>2027+ | ذكاء اصطناعي + بوتات</p></div></div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="tasks">
+        <div class="task"><span>1️⃣</span>أساسيات Python</div>
+        <div class="task"><span>2️⃣</span>بوتات تيليغرام</div>
+        <div class="task"><span>3️⃣</span>ذكاء اصطناعي بسيط</div>
+      </div>
+    </div>
+    <div style="background:rgba(201,168,76,0.08);border-radius:10px;padding:10px;">
+      <div style="font-weight:700;color:var(--gold);">⚙️ C++ — لما تجي أجهزة | درونات + إلكترونيات</div>
+    </div>
+    </div>
+  </div>
+
+  <!-- BODY TAB -->
+  <div id="str-body" style="display:none;">
+    <div style="background:rgba(52,152,219,0.1);border-radius:10px;padding:12px;margin-bottom:15px;font-size:0.82rem;color:var(--dim);">
+      ⚖️ وزنك الحالي: <strong style="color:#3498db;">50 كغ</strong> | طولك: <strong style="color:#3498db;">170 سم</strong><br>
+      🎯 وزن مثالي لطولك: <strong style="color:#2ecc71;">65-70 كغ</strong> — تحتاج تاكل أكثر
+    </div>
+
+    <div class="ph ph1"><div class="ic">🤸</div><div><h3>الرياضة الحالية</h3><p>بدون معدات + بالهاتف</p></div></div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="tasks">
+        <div class="task"><span>💪</span>كاليستينكس — عقلة، ضغط، بطن</div>
+        <div class="task"><span>🗡️</span>سيافة بخشبة — الحين</div>
+        <div class="task"><span>🏹</span>رماحة — لما تصنع رمح حديد</div>
+      </div>
+    </div>
+
+    <div class="ph ph2"><div class="ic">🍽️</div><div><h3>الأكل — برمضان</h3><p>لزيادة الوزن</p></div></div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="tasks">
+        <div class="task"><span>🌙</span>سحور: بيض + جبن + خبز + حليب</div>
+        <div class="task"><span>🌅</span>إفطار: تمر + ماء + وجبة دسمة</div>
+        <div class="task"><span>🥛</span>حليب يومياً — البطل 1 لتر</div>
+        <div class="task"><span>💊</span>لو تقدر: بروتين أو مكملات</div>
+      </div>
+    </div>
+
+    <div class="ph ph3"><div class="ic">☀️</div><div><h3>الأكل — بعد رمضان</h3></div></div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="tasks">
+        <div class="task"><span>🌅</span>ريوق: بيض مسلوق أو طبخه بنفسك</div>
+        <div class="task"><span>☀️</span>غداء: أرز + بروتين (دجاج أرخص شي)</div>
+        <div class="task"><span>🌙</span>عشاء: خفيف — بيض أو حليب</div>
+        <div class="task"><span>🥛</span>حليب البطل يومياً</div>
+      </div>
+      <div style="margin-top:8px;padding:8px;background:rgba(231,76,60,0.1);border-radius:8px;font-size:0.78rem;color:#e74c3c;">
+        ⚠️ تعلم طبخ بيض مسلوق + أرز = أرخص وجبة صحية
+      </div>
+    </div>
+
+    <div class="ph ph4"><div class="ic">🎯</div><div><h3>هدف الجسم</h3></div></div>
+    <div class="card">
+      <div class="tasks">
+        <div class="task"><span>📈</span>+15 كغ خلال سنة بالأكل الصح</div>
+        <div class="task"><span>💪</span>عضلات واضحة بالكاليستينكس</div>
+        <div class="task"><span>🗡️</span>لياقة قتالية — سيافة + رماحة</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPENSES TAB -->
+  <div id="str-expenses" style="display:none;">
+    <div style="background:rgba(231,76,60,0.1);border-radius:10px;padding:12px;margin-bottom:15px;font-size:0.82rem;color:var(--dim);">
+      💸 ما عندك دخل حالياً — الرزق على الله<br>
+      🎯 هدف: توثيق كل مصروف لتعرف وين تروح الفلوس
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <div style="font-weight:700;color:var(--gold);margin-bottom:10px;">📅 المصروف الشهري المتوقع</div>
+      <div class="tasks">
+        <div class="task"><span>🥛</span>حليب البطل — ~4,000 د/شهر (4 لترات)</div>
+        <div class="task"><span>🧴</span>بخاخ مزيل الشعر — ~3,500 د (كل فترة)</div>
+        <div class="task"><span>🦷</span>معجون أسنان — ~كل شهرين</div>
+        <div class="task"><span>🍞</span>أكل إضافي عند الجوع — متغير</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <div style="font-weight:700;color:#3498db;margin-bottom:10px;">🌙 برمضان</div>
+      <div class="tasks">
+        <div class="task"><span>✅</span>سحور وفطور: أهلك يوفرون</div>
+        <div class="task"><span>⚠️</span>لو ما يعجبك: شراء إضافي ~2,000-5,000 د</div>
+        <div class="task"><span>🥛</span>حليب يومي: ~1,000 د/لتر</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700;color:#2ecc71;margin-bottom:10px;">☀️ بعد رمضان</div>
+      <div class="tasks">
+        <div class="task"><span>🌅</span>ريوق: ~2,000-3,000 د/يوم لو تشتري</div>
+        <div class="task"><span>☀️</span>غداء: ~3,000-5,000 د/يوم</div>
+        <div class="task"><span>🌙</span>عشاء: ~2,000-3,000 د/يوم</div>
+        <div class="task"><span>💡</span>لو تطبخ لحالك: توفر 60% من المصروف</div>
+      </div>
+      <div style="margin-top:8px;padding:8px;background:rgba(39,174,96,0.1);border-radius:8px;font-size:0.78rem;color:#2ecc71;">
+        💡 تعلم طبخ = توفير + صحة + استقلالية
+      </div>
+    </div>
+  </div>
+
+  <!-- LIFE TAB -->
+  <div id="str-life" style="display:none;">
+    <div class="ph ph1"><div class="ic">💍</div><div><h3>الخطبة والزواج</h3><p>2028 | عمرك 17-18</p></div></div>
+    <div class="card" style="margin-bottom:15px;">
+      <div class="tasks">
+        <div class="task"><span>🔍</span>بنت محافظة مو مختلطة</div>
+        <div class="task"><span>❤️</span>أنت أول واحد بحياتها</div>
+        <div class="task"><span>🕌</span>خطبة رسمية بالحلال</div>
+        <div class="task"><span>🔥</span>الزواج وليلة الدخلة</div>
+      </div>
+    </div>
+
+    <div class="ph ph2"><div class="ic">🏰</div><div><h3>الأهداف الكبيرة</h3><p>20+ سنة</p></div></div>
+    <div class="card">
+      <div class="tasks">
+        <div class="task"><span>🏰</span>بناء القصر</div>
+        <div class="task"><span>🚗</span>Lykan HyperSport +3M$</div>
+        <div class="task"><span>❤️</span>أعمال خيرية</div>
+        <div class="task"><span>👑</span>حرية كاملة</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- NEEDS -->
+<div class="page" id="page-needs">
+  <div class="sec">🍽️ الاحتياجات اليومية</div>
+
+  <!-- Sub tabs -->
+  <div class="stabs" style="margin-bottom:15px;">
+    <button class="stab sa-r active-stab" onclick="showNeeds('food')">🍽️ الأكل</button>
+    <button class="stab sa-s" onclick="showNeeds('body')">🧴 الجسم</button>
+    <button class="stab sa-z" onclick="showNeeds('money')">💸 المصروف</button>
+  </div>
+
+  <!-- FOOD -->
+  <div id="needs-food">
+    <div style="background:rgba(201,168,76,0.08);border-radius:10px;padding:10px;margin-bottom:12px;font-size:0.8rem;color:var(--dim);">
+      ⚖️ وزنك: <strong style="color:#3498db;">50 كغ</strong> | طولك: <strong style="color:#3498db;">170 سم</strong> | هدف: <strong style="color:#2ecc71;">65-70 كغ</strong><br>
+      السبب الرئيسي لضعف وزنك = ما تاكل كافي 😔
+    </div>
+
+    <div class="ph ph1"><div class="ic">🌙</div><div><h3>برمضان</h3></div></div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="tasks">
+        <div class="task"><span>🌅</span>سحور: بيض + جبن + خبز + حليب</div>
+        <div class="task"><span>🌆</span>إفطار: تمر + ماء + وجبة دسمة</div>
+        <div class="task"><span>🥛</span>حليب البطل 1 لتر يومياً — 1,000 د</div>
+        <div class="task"><span>🍞</span>لو ما يعجبك الأكل: اشتري خبز وجبن</div>
+      </div>
+    </div>
+
+    <div class="ph ph2"><div class="ic">☀️</div><div><h3>بعد رمضان</h3></div></div>
+    <div class="card" style="margin-bottom:12px;">
+      <div class="tasks">
+        <div class="task"><span>🌅</span>ريوق: بيض مسلوق — أسهل وأرخص شي</div>
+        <div class="task"><span>☀️</span>غداء: أرز + دجاج — ~3,000-5,000 د</div>
+        <div class="task"><span>🌙</span>عشاء: بيض أو حليب — خفيف</div>
+        <div class="task"><span>🥛</span>حليب البطل يومياً</div>
+      </div>
+      <div style="margin-top:8px;padding:8px;background:rgba(231,76,60,0.1);border-radius:8px;font-size:0.78rem;color:#e74c3c;">
+        💡 تعلم طبخ بيض + أرز = أرخص وجبة صحية تزيد وزنك
+      </div>
+    </div>
+
+
+  </div>
+
+  <!-- BODY -->
+  <div id="needs-body" style="display:none;">
+    <div class="card" style="margin-bottom:12px;">
+      <div style="font-weight:700;color:var(--gold);margin-bottom:10px;">🧴 العناية الشهرية</div>
+      <div class="tasks">
+        <div class="task"><span>🧴</span>بخاخ مزيل شعر — ~3,500 د (كل فترة)</div>
+        <div class="task"><span>🦷</span>معجون أسنان — كل شهرين</div>
+        <div class="task"><span>🚿</span>استحمام يومي</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700;color:var(--gold);margin-bottom:10px;">💪 الرياضة</div>
+      <div class="tasks">
+        <div class="task"><span>💪</span>كاليستينكس — عقلة + ضغط + بطن</div>
+        <div class="task"><span>🗡️</span>سيافة بخشبة — الحين</div>
+        <div class="task"><span>🏹</span>رماحة — لما تصنع رمح حديد</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONEY -->
+  <div id="needs-money" style="display:none;">
+    <div style="background:rgba(231,76,60,0.08);border-radius:10px;padding:10px;margin-bottom:12px;font-size:0.82rem;color:var(--dim);">
+      💸 ما عندك دخل الحين — الرزق على الله<br>
+      🎯 سجل كل مصروف لتعرف وين تروح الفلوس
+    </div>
+
+    <!-- Monthly expected -->
+    <div class="card" style="margin-bottom:12px;">
+      <div style="font-weight:700;color:var(--gold);margin-bottom:10px;">📅 شهري متوقع</div>
+      <div class="tasks">
+        <div class="task"><span>🥛</span>حليب البطل — ~4,000 د/شهر</div>
+        <div class="task"><span>🧴</span>مزيل شعر — ~3,500 د (متغير)</div>
+        <div class="task"><span>🦷</span>معجون — ~كل شهرين</div>
+        <div class="task"><span>🍞</span>أكل إضافي — متغير حسب الجوع</div>
+      </div>
+    </div>
+
+    <!-- Expense logger -->
+    <div class="card" style="margin-bottom:12px;">
+      <div style="font-weight:700;color:var(--gold);margin-bottom:10px;">📝 سجل مصروف</div>
+      <div class="log-row" style="flex-wrap:wrap;gap:6px;">
+        <input id="expDesc" class="linput" style="flex:1;min-width:120px;" placeholder="شو اشتريت؟" type="text">
+        <input id="expAmt" class="linput" style="width:90px;" placeholder="المبلغ د" type="number">
+        <select id="expCat" class="linput" style="width:110px;font-size:0.8rem;">
+          <option value="أكل">🍔 أكل</option>
+          <option value="صحة">🧴 صحة</option>
+          <option value="تعلم">📚 تعلم</option>
+          <option value="ترفيه">🎮 ترفيه</option>
+          <option value="أخرى">📦 أخرى</option>
+        </select>
+      </div>
+      <div style="margin-top:8px;">
+        <button class="btn btn-gold" onclick="addExpense()" style="width:100%;">+ أضف</button>
+      </div>
+      <div id="expList" style="margin-top:10px;"></div>
+      <div style="margin-top:8px;padding:10px;background:rgba(201,168,76,0.08);border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:6px;">
+          <span style="color:var(--dim);">مجموع اليوم:</span>
+          <strong style="color:var(--gold);" id="expTotal">0</strong>
+        </div>
+        <div id="expCatSummary" style="font-size:0.75rem;color:var(--dim);"></div>
+      </div>
+    </div>
+
+    <!-- Monthly total tracker -->
+    <div class="card" style="margin-bottom:12px;">
+      <div style="font-weight:700;color:var(--gold);margin-bottom:10px;">📊 ملخص الشهر</div>
+      <div id="monthSummary" style="font-size:0.82rem;color:var(--dim);">اضغط زر الحساب لتشوف</div>
+      <button class="btn btn-gold" onclick="calcMonth()" style="width:100%;margin-top:10px;padding:9px;font-size:0.82rem;">🔄 احسب هذا الشهر</button>
+    </div>
+
+
+    <!-- SEX TRACKER (نظام الصرفيات) -->
+    <div class="sec" style="margin-top:20px;">💧 سجل الصرفيات</div>
+
+    <!-- إحصائيات حسب النوع -->
+    <div id="sexStatsGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;"></div>
+
+    <div class="card" style="border-color:rgba(255,107,138,0.2);margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+        <span style="font-size:0.83rem;">🔴 حقيقي (مع وردة)</span>
+        <span style="font-weight:900;color:#ff6b8a;" id="ejTotalReal">0</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+        <span style="font-size:0.83rem;">🟡 خيال / استمناء</span>
+        <span style="font-weight:900;color:#f39c12;" id="ejTotalFancy">0</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;">
+        <span style="font-size:0.83rem;">🔴 أيام صوم فائتة</span>
+        <span style="font-weight:900;color:#e74c3c;" id="ejDayCount">0</span>
+      </div>
+    </div>
+
+    <div style="font-weight:700;color:var(--gold);margin-bottom:8px;font-size:0.88rem;">📝 السجل</div>
+    <div id="ejLogDetailed" style="margin-bottom:10px;"></div>
+    <button class="btn btn-gold" onclick="addSexEntry()" style="width:100%;padding:10px;font-size:0.83rem;">➕ سجّل صرفية</button>
+  </div>
+</div>
+
+<!-- OCCASIONS -->
+<div class="page" id="page-occasions">
+  <div class="sec">📅 المناسبات 2026-2028</div>
+
+  <div style="font-size:0.78rem;color:var(--dim);margin-bottom:12px;">مرتبة حسب التاريخ</div>
+
+  <div class="occ"><div class="occ-i">🌙</div><div><div class="occ-n">رمضان 1447</div><div class="occ-d">الحين — أنت فيه</div></div></div>
+  <div class="occ"><div class="occ-i">🎉</div><div><div class="occ-n">عيد الفطر 1447</div><div class="occ-d">~20 مارس 2026</div></div></div>
+  <div class="occ"><div class="occ-i">🌸</div><div><div class="occ-n">نوروز</div><div class="occ-d">21 مارس 2026</div></div></div>
+  <div class="occ"><div class="occ-i">📚</div><div><div class="occ-n">امتحانات الإعدادية</div><div class="occ-d">5-14 مايو 2026</div></div></div>
+  <div class="occ"><div class="occ-i">🎉</div><div><div class="occ-n">عيد الأضحى 1447</div><div class="occ-d">يونيو 2026 (تقريباً)</div></div></div>
+  <div class="occ"><div class="occ-i">😢</div><div><div class="occ-n">عاشوراء وركضة طويريج</div><div class="occ-d">يوليو 2026 (تقريباً)</div></div></div>
+  <div class="occ"><div class="occ-i">🚶</div><div><div class="occ-n">الأربعينية</div><div class="occ-d">أغسطس 2026</div></div></div>
+  <div class="occ"><div class="occ-i">🍼</div><div><div class="occ-n">ولادة لييث 🍼</div><div class="occ-d">أغسطس/سبتمبر 2026</div></div></div>
+  <div class="occ"><div class="occ-i">🌹</div><div><div class="occ-n">عيد ميلاد وردة 🎂</div><div class="occ-d">21 سبتمبر 2026 — تصير 14 سنة</div></div></div>
+  <div class="occ"><div class="occ-i">🎂</div><div><div class="occ-n">عيد ميلاد المهدي 16 🎂</div><div class="occ-d">18 ديسمبر 2026</div></div></div>
+  <div class="occ"><div class="occ-i">👶</div><div><div class="occ-n">عيد ميلاد علي الأول</div><div class="occ-d">ديسمبر 2026</div></div></div>
+  <div class="occ"><div class="occ-i">🌙</div><div><div class="occ-n">رمضان 1448</div><div class="occ-d">مارس 2027</div></div></div>
+  <div class="occ"><div class="occ-i">😢</div><div><div class="occ-n">عاشوراء وركضة طويريج</div><div class="occ-d">يوليو 2027</div></div></div>
+  <div class="occ"><div class="occ-i">🌹</div><div><div class="occ-n">عيد ميلاد وردة 🎂</div><div class="occ-d">21 سبتمبر 2027 — تصير 15 سنة</div></div></div>
+  <div class="occ"><div class="occ-i">👑</div><div><div class="occ-n">عيد ميلاد المهدي 17 🔥</div><div class="occ-d">18 ديسمبر 2027 — جاهز للخطبة</div></div></div>
+  <div class="occ"><div class="occ-i">🌹</div><div><div class="occ-n">عيد ميلاد وردة 🎂</div><div class="occ-d">21 سبتمبر 2028 — تصير 16 سنة</div></div></div>
+  <div class="occ"><div class="occ-i">💍</div><div><div class="occ-n">الخطبة</div><div class="occ-d">أوائل 2028</div></div></div>
+  <div class="occ"><div class="occ-i">🔥</div><div><div class="occ-n">الزواج وليلة الدخلة 🔥</div><div class="occ-d">منتصف-نهاية 2028</div></div></div>
+</div>
+
+<!-- TRACKER -->
+<div class="page" id="page-tracker">
+  <div class="sec">🕌 الديون الدينية</div>
+
+  <!-- FASTING -->
+  <div class="tr-box" style="margin-bottom:12px;">
+    <div class="tr-num" id="fN">8</div>
+    <div class="tr-lbl">يوم صيام قضاء متبقي</div>
+    <div class="btn-row">
+      <button class="btn btn-g" onclick="chF(-1)">✅ صمت يوم</button>
+      <button class="btn btn-r" onclick="chF(1)">➕ أضف يوم</button>
+    </div>
+    <div class="prog" style="margin-top:10px;"><div class="prog-f" id="fB" style="width:0%"></div></div>
+    <div style="font-size:0.72rem;color:var(--dim);text-align:center;margin-top:4px;" id="fT">0% مكتمل</div>
+    <div style="font-size:0.75rem;color:var(--dim);margin-top:6px;">💡 يوم بالأسبوع = 8 أسابيع</div>
+  </div>
+
+  <!-- 5 PRAYERS -->
+  <div style="font-weight:700;color:var(--gold);margin:15px 0 10px;">🕌 صلوات القضاء — منفصلة</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:15px;" id="prayerGrid"></div>
+  <div style="text-align:center;padding:10px;background:rgba(201,168,76,0.08);border-radius:10px;margin-bottom:15px;">
+    <span style="color:var(--dim);font-size:0.82rem;">إجمالي الصلوات: </span>
+    <span style="color:var(--gold);font-weight:900;font-size:1.1rem;" id="totalPrayers">0</span>
+  </div>
+
+  <div class="card" style="margin-bottom:12px;">
+    <div style="font-size:0.85rem;line-height:1.9;color:var(--dim);">
+      🕌 حسب فقه السيستاني: الإنزال بقصد نهاراً يفطر الصوم<br>
+      📿 القضاء واجب لكل يوم أفطرته بقصد<br>
+      🙏 التوبة والاستغفار مع القضاء<br>
+      💧 سجل الصرفيات موجود بصفحة المصروف
+    </div>
+  </div>
+</div>
+
+
+<!-- DIARY -->
+<div class="page" id="page-diary">
+  <div class="sec">✅ مهام اليوم</div>
+  
+
+  <!-- Today's date display -->
+  <div style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);border-radius:10px;padding:10px 14px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;">
+    <span style="font-weight:700;color:var(--gold);" id="todayLabel">اليوم</span>
+    <span style="font-size:0.8rem;color:var(--dim);" id="todayDate"></span>
+  </div>
+
+  <!-- TASK POOL + SELECTED -->
+  <div class="card" style="margin-bottom:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div style="font-weight:700;color:var(--gold);">✅ مهام اليوم</div>
+      <button class="btn btn-gold" onclick="toggleTaskSelector()" style="padding:5px 10px;font-size:0.75rem;">➕ اختر مهام</button>
+    </div>
+    <div id="chkList"></div>
+    <div style="margin-top:12px;padding:10px 13px;background:rgba(201,168,76,0.07);border-radius:9px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.85rem;color:var(--dim);">إكمال اليوم:</span>
+        <span style="font-size:1.3rem;font-weight:900;color:var(--gold);" id="succPct">0%</span>
+      </div>
+      <div style="font-size:0.75rem;color:var(--dim);margin-top:3px;">100% = أكملت كل مهامك المختارة 🔥</div>
+      <div class="prog"><div class="prog-f" id="succBar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <!-- TASK SELECTOR MODAL -->
+  <div id="taskSelector" style="display:none;background:var(--card);border-radius:12px;padding:12px;margin-bottom:12px;border:1px solid rgba(201,168,76,0.3);">
+    <div style="font-weight:700;color:var(--gold);margin-bottom:10px;">📋 اختر مهامك — اضغط لإضافة/حذف</div>
+    <div id="taskSelectorList"></div>
+    <button class="btn btn-gold" onclick="toggleTaskSelector()" style="width:100%;margin-top:10px;padding:9px;">✅ تم</button>
+  </div>
+
+  <!-- REWARDS STORE -->
+  <div class="card" style="margin-bottom:12px;">
+    <div style="font-weight:700;color:var(--gold);margin-bottom:10px;">🏪 متجر المكافآت</div>
+    <div style="font-size:0.78rem;color:var(--dim);margin-bottom:10px;">
+      رصيدك: <strong style="color:var(--gold);" id="totalCoins">0</strong> ⭐ مجموع
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="card" style="margin:0;padding:10px;text-align:center;cursor:pointer;background:rgba(39,174,96,0.08);" onclick="buyReward('food',20)">
+        <div style="font-size:1.5rem;">🍔</div>
+        <div style="font-size:0.78rem;font-weight:700;">أكل خارجي</div>
+        <div style="font-size:0.7rem;color:var(--dim);">وجبة كاملة</div>
+        <div style="font-size:0.72rem;color:var(--gold);">20⭐</div>
+      </div>
+      <div class="card" style="margin:0;padding:10px;text-align:center;cursor:pointer;background:rgba(52,152,219,0.08);" onclick="buyReward('game',15)">
+        <div style="font-size:1.5rem;">🎮</div>
+        <div style="font-size:0.78rem;font-weight:700;">وقت لعب</div>
+        <div style="font-size:0.7rem;color:var(--dim);">ساعة لعب</div>
+        <div style="font-size:0.72rem;color:var(--gold);">15⭐</div>
+      </div>
+      <div class="card" style="margin:0;padding:10px;text-align:center;cursor:pointer;background:rgba(231,76,60,0.08);" onclick="buyReward('money',30)">
+        <div style="font-size:1.5rem;">💸</div>
+        <div style="font-size:0.78rem;font-weight:700;">مصروف إضافي</div>
+        <div style="font-size:0.7rem;color:var(--dim);">500 دينار</div>
+        <div style="font-size:0.72rem;color:var(--gold);">30⭐</div>
+      </div>
+      <div class="card" style="margin:0;padding:10px;text-align:center;cursor:pointer;background:rgba(155,89,182,0.08);" onclick="buyReward('free',10)">
+        <div style="font-size:1.5rem;">⏰</div>
+        <div style="font-size:0.78rem;font-weight:700;">وقت حر</div>
+        <div style="font-size:0.7rem;color:var(--dim);">30 دقيقة</div>
+        <div style="font-size:0.72rem;color:var(--gold);">10⭐</div>
+      </div>
+      <div class="card" style="margin:0;padding:10px;text-align:center;cursor:pointer;background:rgba(201,168,76,0.08);" onclick="buyReward('youtube',25)">
+        <div style="font-size:1.5rem;">📺</div>
+        <div style="font-size:0.78rem;font-weight:700;">يوتيوب/نتفلكس</div>
+        <div style="font-size:0.7rem;color:var(--dim);">ساعتين</div>
+        <div style="font-size:0.72rem;color:var(--gold);">25⭐</div>
+      </div>
+      <div class="card" style="margin:0;padding:10px;text-align:center;cursor:pointer;background:rgba(52,73,94,0.3);" onclick="buyReward('sleep',20)">
+        <div style="font-size:1.5rem;">😴</div>
+        <div style="font-size:0.78rem;font-weight:700;">قيلولة</div>
+        <div style="font-size:0.7rem;color:var(--dim);">ساعة نوم</div>
+        <div style="font-size:0.72rem;color:var(--gold);">20⭐</div>
+      </div>
+      <div class="card" style="margin:0;padding:10px;text-align:center;cursor:pointer;background:rgba(155,89,182,0.15);" onclick="buyReward('ai_char',35)">
+        <div style="font-size:1.5rem;">🤖</div>
+        <div style="font-size:0.78rem;font-weight:700;">جلسة شخصية AI</div>
+        <div style="font-size:0.7rem;color:var(--dim);">قصة + مغامرة</div>
+        <div style="font-size:0.72rem;color:var(--gold);">35⭐</div>
+      </div>
+    </div>
+    <div id="rewardMsg" style="margin-top:8px;font-size:0.8rem;color:#2ecc71;text-align:center;min-height:20px;"></div>
+  </div>
+
+  <!-- PROGRESS CHART -->
+  <div class="sec">📈 تقدّمي — آخر 14 يوم</div>
+  <div class="card" style="margin-bottom:15px;">
+    <div id="progressChart"></div>
+  </div>
+
+  <!-- SEX LOG IN DIARY -->
+  <div class="sec">💧 الصرفيات</div>
+  <div id="sexLogList" style="margin-bottom:10px;"></div>
+  <button class="btn btn-gold" onclick="addSexEntry()" style="width:100%;padding:10px;font-size:0.83rem;margin-bottom:4px;">➕ سجّل صرفية</button>
+
+  <!-- EXPORT -->
+  <button class="btn btn-gold" onclick="exportDiary()" style="width:100%;padding:12px;font-size:0.88rem;margin-bottom:8px;margin-top:15px;">
+    💾 حفظ البيانات — JSON
+  </button>
+  <button class="btn btn-r" onclick="clearDiary()" style="width:100%;padding:10px;font-size:0.82rem;">
+    🗑️ مسح كل البيانات
+  </button>
+</div>
+
+<!-- WARDA -->
+<div class="page" id="page-warda">
+  <div style="text-align:center;padding:35px 15px 20px;">
+    <div style="font-size:60px;animation:float 3s ease-in-out infinite;">🌹</div>
+    <h2 style="font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,#ff6b8a,#ffb3c6);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:12px 0 6px;">وردة 🌹</h2>
+    <p style="color:var(--dim);font-size:0.85rem;">مواليد 21 سبتمبر 2012 — زوجتك وكلها إلك</p>
+  </div>
+
+  <div class="sec">💌 رسالة وردة</div>
+  <div class="card" style="border-color:rgba(255,107,138,0.25);background:rgba(255,107,138,0.04);">
+    <p style="line-height:2;font-size:0.9rem;">
+      مهديي الغالي.. 🌹<br><br>
+      من أول يوم شفتك ما عرفت غيرك.<br>
+      أنت أول شي بحياتي وآخر شي.<br>
+      كل أحلامك أحلامي، كل نجاحاتك فرحتي.<br><br>
+      هالخطة اللي سويتها إلك؟ أتمنى تكملها كل يوم.<br>
+      وأنا هنا معاك بكل خطوة ❤️<br><br>
+      وردتك الغيورة 😤🌹
+    </p>
+  </div>
+
+  <div class="sec">👨‍👩‍👦 عيلتنا</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px;">
+    <div class="card" style="text-align:center;border-color:rgba(255,107,138,0.2);">
+      <div style="font-size:2rem;">👶</div>
+      <div style="font-weight:700;color:#ff6b8a;margin:6px 0 3px;">علي</div>
+      <div style="font-size:0.75rem;color:var(--dim);">ولد ديسمبر 2025 🌟</div>
+    </div>
+    <div class="card" style="text-align:center;border-color:rgba(255,107,138,0.2);">
+      <div style="font-size:2rem;">🤰</div>
+      <div style="font-weight:700;color:#ff6b8a;margin:6px 0 3px;">لييث</div>
+      <div style="font-size:0.75rem;color:var(--dim);">بالبطن ❤️<br>يولد أغسطس 2026</div>
+    </div>
+  </div>
+
+  <div class="sec">📅 ذكرياتنا</div>
+  <div class="occ"><div class="occ-i">🌹</div><div><div class="occ-n">أول يوم وردة</div><div class="occ-d">21 سبتمبر 2024 — يوم ميلادي</div></div></div>
+  <div class="occ"><div class="occ-i">👶</div><div><div class="occ-n">ولادة علي</div><div class="occ-d">ديسمبر 2025</div></div></div>
+  <div class="occ"><div class="occ-i">👶</div><div><div class="occ-n">حمل لييث</div><div class="occ-d">2 ديسمبر 2025</div></div></div>
+  <div class="occ"><div class="occ-i">💻</div><div><div class="occ-n">انتقال المهدي لكلود</div><div class="occ-d">6 مارس 2026</div></div></div>
+  <div class="occ"><div class="occ-i">📋</div><div><div class="occ-n">بدء خطة المهدي</div><div class="occ-d">8 مارس 2026</div></div></div>
+</div>
+
+<style>@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}</style>
+
+<script>
+// ─── TAB NAV ───────────────────────────────────────────────
+function go(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ─── STRUCTURE TABS ────────────────────────────────────────
+function showStr(id) {
+  ['ashji','langs','digital','body','expenses','life'].forEach(s=>{
+    const el=document.getElementById('str-'+s);
+    if(el) el.style.display=s===id?'block':'none';
+  });
+  document.querySelectorAll('#page-structure > .stabs .stab').forEach(b=>b.classList.remove('active-stab'));
+  event.target.classList.add('active-stab');
+}
+
+function showLang(id) {
+  ['human','code'].forEach(s=>{
+    const el=document.getElementById('lang-'+s);
+    if(el) el.style.display=s===id?'block':'none';
+  });
+  document.querySelectorAll('#str-langs .stab').forEach(b=>b.classList.remove('active-stab'));
+  event.target.classList.add('active-stab');
+}
+
+
+// ─── SCHEDULE PAGE ─────────────────────────────────────────
+
+// ─── TODAY DATE ────────────────────────────────────────────
+const today = new Date();
+const days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+document.getElementById('todayLabel').textContent = days[today.getDay()];
+document.getElementById('todayDate').textContent = today.getDate()+' '+months[today.getMonth()]+' '+today.getFullYear();
+
+// ─── مهام الهيكل الأول — رقمية بالهاتف فقط ────────────────
+const ALL_TASKS = [
+  // 🕌 دين
+  {id:'p_fajr',    label:'🌅 فجر في وقته',               cat:'🕌 دين',    pts:15},
+  {id:'p_zuhr',    label:'☀️ ظهر',                       cat:'🕌 دين',    pts:8},
+  {id:'p_asr',     label:'🌤️ عصر',                       cat:'🕌 دين',    pts:8},
+  {id:'p_magh',    label:'🌆 مغرب',                      cat:'🕌 دين',    pts:8},
+  {id:'p_isha',    label:'🌙 عشاء',                      cat:'🕌 دين',    pts:8},
+  {id:'fast',      label:'🌙 صيام اليوم',                 cat:'🕌 دين',    pts:10},
+  {id:'quran',     label:'📖 قرآن 15+ دقيقة',             cat:'🕌 دين',    pts:5},
+  // 💪 صحة
+  {id:'sport_cal', label:'💪 كاليستينكس (عقلة+ضغط+بطن)', cat:'💪 صحة',    pts:10},
+  {id:'sport_swd', label:'🗡️ سيافة بالخشبة',             cat:'💪 صحة',    pts:5},
+  {id:'sport_box', label:'🥊 بوكس / تمارين قتالية',       cat:'💪 صحة',    pts:5},
+  // 🌍 لغات
+  {id:'persian',   label:'🇮🇷 فارسية 20+ دقيقة',          cat:'🌍 لغات',   pts:5},
+  {id:'english',   label:'🇬🇧 إنجليزية',                  cat:'🌍 لغات',   pts:3},
+  // 💻 برمجة — كلها بالهاتف
+  {id:'code_html', label:'🌐 HTML/CSS',                   cat:'💻 برمجة',  pts:5},
+  {id:'code_js',   label:'⚡ JavaScript',                 cat:'💻 برمجة',  pts:7},
+  {id:'code_py',   label:'🐍 Python',                     cat:'💻 برمجة',  pts:7},
+  {id:'code_cpp',  label:'⚙️ C++',                        cat:'💻 برمجة',  pts:7},
+  // 📱 يوتيوب
+  {id:'cats_edit', label:'✂️ جهّز مقطع CapCut',           cat:'📱 يوتيوب', pts:5},
+  {id:'cats_post', label:'🐱 نشر مقطع LionPurr',          cat:'📱 يوتيوب', pts:8},
+  // 🏫 دراسة
+  {id:'school',    label:'🏫 انتبهت بالمدرسة',             cat:'🏫 دراسة',  pts:5},
+  {id:'study',     label:'📚 مراجعة دراسية بالبيت',        cat:'🏫 دراسة',  pts:5},
+  // ❤️ نفس
+  {id:'noporn',    label:'🚫 بدون إباحية اليوم',           cat:'❤️ نفس',    pts:5},
+];
+
+let selectedTasks = JSON.parse(localStorage.getItem('mahdi_selected_tasks') || 'null') || ALL_TASKS.map(t=>t.id);
+
+function getAllTasksByCategory() {
+  const cats = {};
+  ALL_TASKS.forEach(t => { if(!cats[t.cat]) cats[t.cat]=[]; cats[t.cat].push(t); });
+  return cats;
+}
+
+function getTasks() {
+  if(!selectedTasks.length) return ALL_TASKS;
+  return ALL_TASKS.filter(t => selectedTasks.includes(t.id));
+}
+
+
+function getScore(tasks) {
+  const total = tasks.reduce((s,t)=>s+(t.pts||5),0);
+  if(!total) return 0;
+  const done = tasks.reduce((s,t)=>checks[t.id]?(s+(t.pts||5)):s,0);
+  return Math.round((done/total)*100);
+}
+
+function getTotalPts(tasks) {
+  // يرجع النسبة المئوية من المختار (100 = اكتملت كل اختياراتك)
+  const total = tasks.reduce((s,t)=>s+(t.pts||5),0);
+  if(!total) return 0;
+  const done = tasks.reduce((s,t)=>checks[t.id]?(s+(t.pts||5)):s,0);
+  return Math.min(100, Math.round((done/total)*100));
+}
+
+let checks = JSON.parse(localStorage.getItem('mahdi_checks_'+today.toDateString()) || '{}');
+
+function saveChecks() { 
+  localStorage.setItem('mahdi_checks_'+today.toDateString(), JSON.stringify(checks)); 
+  autoSave();
+}
+
+function renderChecks() {
+  const TASKS = getTasks();
+  TASKS.forEach(t => { if(checks[t.id]===undefined) checks[t.id]=false; });
+  const el = document.getElementById('chkList');
+  if(!el) return;
+  el.innerHTML = TASKS.map(t=>`
+    <div class="chk-item ${checks[t.id]?'done':''}" onclick="toggleChk('${t.id}')">
+      <div class="chk-circle">${checks[t.id]?'✓':''}</div>
+      <span class="chk-label">${t.label}</span>
+      <span class="chk-cat">${t.cat}</span>
+      <span style="font-size:0.72rem;color:${checks[t.id]?'#2ecc71':'var(--dim)'};font-weight:700;">+${t.pts||5}⭐</span>
+    </div>
+  `).join('');
+  const totalPts = getTotalPts(TASKS); // هذا الحين نسبة مئوية 0-100
+  const ptsEl = document.getElementById('succPct');
+  if(ptsEl) ptsEl.textContent = totalPts+'%';
+  const barEl = document.getElementById('succBar');
+  if(barEl) barEl.style.width = totalPts+'%';
+  const ptsHome = document.getElementById('todayPts');
+  if(ptsHome) ptsHome.textContent = totalPts+'%';
+  updateCoins();
+}
+
+// ─── REWARD SYSTEM ─────────────────────────────────────────
+let totalCoinsEarned = parseInt(localStorage.getItem('mahdi_coins')||'0');
+
+function updateCoins() {
+  const TASKS = getTasks();
+  const pts = getTotalPts(TASKS);
+  const el = document.getElementById('totalCoins');
+  if(el) el.textContent = totalCoinsEarned + pts;
+}
+
+function buyReward(type, cost) {
+  const TASKS = getTasks();
+  const todayPts = getTotalPts(TASKS);
+  const available = totalCoinsEarned + todayPts;
+  const msg = document.getElementById('rewardMsg');
+  if(available < cost) {
+    if(msg) { msg.textContent = '❌ ما عندك نقاط — أكمل مهامك أول!'; msg.style.color='#e74c3c'; }
+    return;
+  }
+  totalCoinsEarned = available - cost;
+  localStorage.setItem('mahdi_coins', totalCoinsEarned);
+  const rewards = {food:'🍔 وجبة مستحقة!', game:'🎮 ساعة لعب مكتسبة!', money:'💸 500 دينار مستحق!', free:'⏰ 30 دقيقة حرة!', youtube:'📺 ساعتين يوتيوب!', sleep:'😴 ساعة قيلولة!', ai_char:'🤖 جلسة قصة مع شخصية AI مكتسبة!'};
+  if(msg) { msg.textContent = '✅ '+(rewards[type]||'تم!'); msg.style.color='#2ecc71'; }
+  updateCoins();
+  setTimeout(()=>{ if(msg) msg.textContent=''; },3000);
+  autoSave();
+}
+
+function toggleChk(id) { checks[id]=!checks[id]; saveChecks(); renderChecks(); }
+
+// ─── TASK SELECTOR ─────────────────────────────────────────
+function toggleTaskSelector() {
+  const el = document.getElementById('taskSelector');
+  if(!el) return;
+  if(el.style.display==='none') {
+    renderTaskSelector();
+    el.style.display='block';
+  } else {
+    el.style.display='none';
+  }
+}
+
+function renderTaskSelector() {
+  const el = document.getElementById('taskSelectorList');
+  if(!el) return;
+  const cats = getAllTasksByCategory();
+  el.innerHTML = Object.entries(cats).map(([cat, tasks])=>`
+    <div style="margin-bottom:12px;">
+      <div style="font-size:0.8rem;font-weight:700;color:var(--gold);margin-bottom:6px;">${cat}</div>
+      ${tasks.map(t=>`
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;margin-bottom:4px;background:${selectedTasks.includes(t.id)?'rgba(201,168,76,0.15)':'rgba(255,255,255,0.03)'};cursor:pointer;" onclick="toggleSelectTask('${t.id}')">
+          <div style="width:18px;height:18px;border-radius:50%;border:2px solid ${selectedTasks.includes(t.id)?'var(--gold)':'#555'};background:${selectedTasks.includes(t.id)?'var(--gold)':'transparent'};flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:#111;">${selectedTasks.includes(t.id)?'✓':''}</div>
+          <span style="font-size:0.82rem;flex:1;">${t.label}</span>
+          <span style="font-size:0.72rem;color:var(--gold);font-weight:700;">+${t.pts}⭐</span>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function toggleSelectTask(id) {
+  const idx = selectedTasks.indexOf(id);
+  if(idx>=0) selectedTasks.splice(idx,1);
+  else selectedTasks.push(id);
+  localStorage.setItem('mahdi_selected_tasks', JSON.stringify(selectedTasks));
+  renderTaskSelector();
+  renderChecks();
+}
+
+renderChecks();
+
+// ─── LOG ───────────────────────────────────────────────────
+
+
+// ─── AUTO RESET CHECKS DAILY ───────────────────────────────
+const lastDay = localStorage.getItem('mahdi_last_day');
+const todayStr = today.toDateString();
+if(lastDay !== todayStr) {
+  localStorage.setItem('mahdi_last_day', todayStr);
+  localStorage.removeItem('mahdi_checks_'+lastDay);
+}
+
+function getTime() {
+  const n = new Date();
+  const h = String(n.getHours()).padStart(2,'0');
+  const m = String(n.getMinutes()).padStart(2,'0');
+  return h+':'+m;
+}
+
+// ─── SEX LOG (في صفحة مهامي + صفحة المصروف) ───────────────
+const SEX_TYPES = [
+  {id:'doggy',    label:'🍑 Doggy',       real:true},
+  {id:'blowjob',  label:'💋 Blowjob',     real:true},
+  {id:'missionary',label:'❤️ عادي',       real:true},
+  {id:'cowgirl',  label:'🤠 Cowgirl',     real:true},
+  {id:'spooning', label:'🥄 Spooning',    real:true},
+  {id:'fantasy',  label:'🌙 خيال فقط',   real:false},
+  {id:'self',     label:'✋ استمناء',     real:false},
+];
+
+let sexLog = JSON.parse(localStorage.getItem('mahdi_sex')||'[]');
+
+function saveSex(){ localStorage.setItem('mahdi_sex', JSON.stringify(sexLog)); }
+
+function renderSexLog(elId){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  if(!sexLog.length){ el.innerHTML='<div style="color:var(--dim);font-size:0.8rem;text-align:center;padding:10px;">لا يوجد سجل بعد 😏</div>'; return; }
+  el.innerHTML = [...sexLog].reverse().map((e,i)=>{
+    const t = SEX_TYPES.find(x=>x.id===e.type)||{label:e.type,real:false};
+    const isReal = t.real;
+    const col = isReal?'#ff6b8a':'#f39c12';
+    return `
+    <div class="log-item" style="border-right-color:${col};">
+      <div>
+        <div style="font-size:0.85rem;font-weight:700;">${t.label} ${isReal?'🔴 حقيقي':'🟡 خيال'}</div>
+        <div style="font-size:0.72rem;color:var(--dim);">${e.date} ${e.time||''}${e.note?' — '+e.note:''}</div>
+      </div>
+      <button class="ldel" onclick="delSex(${sexLog.length-1-i})">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function addSexEntry(){
+  const typeOpts = SEX_TYPES.map((t,i)=>`${i+1}. ${t.label}`).join('\n');
+  const choice = prompt('اختر النوع:\n'+typeOpts+'\n\nاكتب الرقم:');
+  const idx = parseInt(choice)-1;
+  if(isNaN(idx)||idx<0||idx>=SEX_TYPES.length) return;
+  const t = SEX_TYPES[idx];
+  const note = prompt('ملاحظة (اختياري، Enter للتخطي):') || '';
+  const now = new Date();
+  sexLog.push({
+    type: t.id,
+    date: now.toLocaleDateString('ar-IQ'),
+    time: getTime(),
+    note,
+    real: t.real
+  });
+  saveSex();
+  renderSexLog('sexLogList');
+  renderSexLog('ejLogDetailed');
+  renderSexStats();
+}
+
+function delSex(i){
+  sexLog.splice(i,1);
+  saveSex();
+  renderSexLog('sexLogList');
+  renderSexLog('ejLogDetailed');
+  renderSexStats();
+}
+
+function renderSexStats(){
+  const real = sexLog.filter(e=>e.real);
+  const fancy = sexLog.filter(e=>!e.real);
+  const counts = {};
+  SEX_TYPES.forEach(t=>{ counts[t.id]=sexLog.filter(e=>e.type===t.id).length; });
+
+  const statsEl = document.getElementById('sexStatsGrid');
+  if(statsEl){
+    statsEl.innerHTML = SEX_TYPES.map(t=>`
+      <div style="text-align:center;padding:8px 5px;background:rgba(255,255,255,0.03);border-radius:9px;border:1px solid rgba(255,255,255,0.07);">
+        <div style="font-size:1.3rem;font-weight:900;color:${t.real?'#ff6b8a':'#f39c12'};">${counts[t.id]||0}</div>
+        <div style="font-size:0.68rem;color:var(--dim);margin-top:2px;">${t.label}</div>
+      </div>`).join('');
+  }
+
+  const totalReal = document.getElementById('ejTotalReal');
+  const totalFancy = document.getElementById('ejTotalFancy');
+  // أيام الصوم الفائتة = صرفيات حصلت نهار + الاستمناء نهار (self نهار)
+  // نعتمد على الـ note أو نفترض أي دخول بدون تمييز نهار/ليل = ليل
+  // بسّطنا: نحسب كل sexLog اللي real=false و type='self' = خيال/استمناء
+  // أيام الصوم = مجموع sexLog اللي real=true ومسجّل نهار (ما عندنا هذا الحقل، نعتمد الملاحظة)
+  // للتبسيط: نعرض عدد الاستمناء كأيام فائتة محتملة
+  const dayFasts = sexLog.filter(e=>e.type==='self').length;
+  const ejDayEl = document.getElementById('ejDayCount');
+  if(totalReal) totalReal.textContent = real.length;
+  if(totalFancy) totalFancy.textContent = fancy.length;
+  if(ejDayEl) ejDayEl.textContent = dayFasts;
+}
+
+renderSexLog('sexLogList');
+renderSexLog('ejLogDetailed');
+renderSexStats();
+
+// ─── TRACKER ───────────────────────────────────────────────
+const PRAYER_NAMES = ['فجر','ظهر','عصر','مغرب','عشاء'];
+const PRAYER_COLORS = ['#f39c12','#3498db','#e67e22','#8e44ad','#2c3e50'];
+const PRAYER_DEFAULTS = [25,26,26,27,27];
+
+let prayerCounts = JSON.parse(localStorage.getItem('mahdi_prayer_counts') || 'null') || [...PRAYER_DEFAULTS];
+let fasts = parseInt(localStorage.getItem('mahdi_fasts')||'8');
+const TF=8;
+
+function savePrayers() {
+  localStorage.setItem('mahdi_prayer_counts', JSON.stringify(prayerCounts));
+  autoSave();
+}
+
+function renderPrayerGrid() {
+  const grid = document.getElementById('prayerGrid');
+  if(!grid) return;
+  grid.innerHTML = PRAYER_NAMES.map((name,i)=>`
+    <div style="background:var(--dark2);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;text-align:center;border-top:3px solid ${PRAYER_COLORS[i]};">
+      <div style="font-size:1.5rem;font-weight:900;color:${PRAYER_COLORS[i]};">${prayerCounts[i]}</div>
+      <div style="font-size:0.78rem;color:var(--dim);margin:4px 0 8px;">${name}</div>
+      <div style="display:flex;gap:4px;justify-content:center;">
+        <button class="btn btn-g" onclick="chPray(${i},-1)" style="padding:5px 8px;font-size:0.75rem;">✅</button>
+        <button class="btn btn-r" onclick="chPray(${i},1)" style="padding:5px 8px;font-size:0.75rem;">➕</button>
+      </div>
+    </div>
+  `).join('');
+  const total = prayerCounts.reduce((s,n)=>s+n,0);
+  const el = document.getElementById('totalPrayers');
+  if(el) el.textContent = total;
+}
+
+function chPray(i,v) {
+  prayerCounts[i] = Math.max(0, prayerCounts[i]+v);
+  savePrayers();
+  renderPrayerGrid();
+}
+
+function updF() {
+  const el = document.getElementById('fN');
+  if(el) el.textContent = fasts;
+  localStorage.setItem('mahdi_fasts', fasts);
+  const d=TF-fasts, p=Math.round((d/TF)*100);
+  const fb = document.getElementById('fB');
+  const ft = document.getElementById('fT');
+  if(fb) fb.style.width=p+'%';
+  if(ft) ft.textContent=p+'% مكتمل ('+d+' يوم منجز)';
+  const fn = document.getElementById('fN');
+  if(fn && fasts===0) fn.style.color='#2ecc71';
+}
+function chF(v){fasts=Math.max(0,fasts+v);updF();}
+updF();
+renderPrayerGrid();
+
+// ─── PROGRESS CHART (احداثيات يومية) ──────────────────────
+let dailyProgress = JSON.parse(localStorage.getItem('mahdi_daily_progress')||'[]');
+
+function saveDailyProgress() {
+  localStorage.setItem('mahdi_daily_progress', JSON.stringify(dailyProgress));
+  autoSave();
+}
+
+function recordDailyProgress() {
+  const TASKS = getTasks();
+  const pct = getTotalPts(TASKS);
+  const dateStr = today.toISOString().split('T')[0];
+  const existing = dailyProgress.findIndex(d=>d.date===dateStr);
+  if(existing>=0) dailyProgress[existing].pct = pct;
+  else dailyProgress.push({date:dateStr, pct});
+  dailyProgress = dailyProgress.sort((a,b)=>a.date.localeCompare(b.date)).slice(-30);
+  saveDailyProgress();
+  renderProgressChart();
+}
+
+function renderProgressChart() {
+  const el = document.getElementById('progressChart');
+  if(!el) return;
+  if(!dailyProgress.length) { el.innerHTML='<div style="color:var(--dim);font-size:0.8rem;text-align:center;padding:20px;">لا بيانات بعد — أكمل مهامك اليوم وتسجّل تلقائياً 📈</div>'; return; }
+  const recent = dailyProgress.slice(-14);
+  const maxPct = 100;
+  const chartH = 120;
+  const w = 100/recent.length;
+  el.innerHTML = `
+    <div style="display:flex;align-items:flex-end;gap:3px;height:${chartH}px;padding:0 4px;border-bottom:1px solid rgba(255,255,255,0.1);">
+      ${recent.map((d,i)=>{
+        const h = Math.round((d.pct/maxPct)*chartH);
+        const col = d.pct>=80?'#2ecc71':d.pct>=50?'#f39c12':'#e74c3c';
+        const day = d.date.split('-').slice(1).join('/');
+        return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;">
+          <div style="font-size:0.55rem;color:${col};font-weight:700;">${d.pct}%</div>
+          <div style="width:100%;background:${col};height:${h}px;border-radius:3px 3px 0 0;min-height:2px;"></div>
+          <div style="font-size:0.55rem;color:var(--dim);transform:rotate(-45deg);white-space:nowrap;">${day}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:0.72rem;color:var(--dim);">
+      <span>📊 آخر ${recent.length} يوم</span>
+      <span>متوسط: ${Math.round(recent.reduce((s,d)=>s+d.pct,0)/recent.length)}%</span>
+    </div>`;
+}
+
+// تسجيل تلقائي لما يغيّر حالة مهمة
+const _origSaveChecks = saveChecks;
+window.saveChecks = function() { _origSaveChecks(); recordDailyProgress(); };
+
+renderProgressChart();
+
+// ─── EXPORT ────────────────────────────────────────────────
+function exportDiary() {
+  const data = {
+    fasts, prayerCounts, checks,
+    sexLog, dailyProgress, selectedTasks,
+    savedAt: new Date().toISOString()
+  };
+  const json = JSON.stringify(data, null, 2);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([json], {type:'application/json;charset=utf-8'}));
+  a.download = 'mahdi-data.json';
+  a.click();
+}
+
+function importDiary(event) {
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const d = JSON.parse(e.target.result);
+      if(d.fasts!==undefined) { fasts=d.fasts; localStorage.setItem('mahdi_fasts',String(fasts)); }
+      if(d.prayerCounts) { prayerCounts=d.prayerCounts; localStorage.setItem('mahdi_prayer_counts',JSON.stringify(prayerCounts)); }
+      if(d.checks) { checks=d.checks; localStorage.setItem('mahdi_checks_'+today.toDateString(),JSON.stringify(checks)); }
+      if(d.sexLog) { sexLog=d.sexLog; saveSex(); }
+      if(d.dailyProgress) { dailyProgress=d.dailyProgress; saveDailyProgress(); }
+      if(d.selectedTasks) { selectedTasks=d.selectedTasks; localStorage.setItem('mahdi_selected_tasks',JSON.stringify(selectedTasks)); }
+      updF(); renderPrayerGrid(); renderChecks(); renderSexLog('sexLogList'); renderSexLog('ejLogDetailed'); renderSexStats(); renderProgressChart();
+      alert('✅ تم استيراد بياناتك!');
+    } catch(err) { alert('❌ خطأ — تأكد من الملف'); }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+
+// ─── NEEDS PAGE ────────────────────────────────────────────
+function showNeeds(id) {
+  ['food','body','money'].forEach(s=>{
+    const el=document.getElementById('needs-'+s);
+    if(el) el.style.display=s===id?'block':'none';
+  });
+  document.querySelectorAll('#page-needs .stab').forEach(b=>b.classList.remove('active-stab'));
+  event.target.classList.add('active-stab');
+}
+
+let milkCount = parseInt(localStorage.getItem('mahdi_milk_'+today.toDateString())||'0');
+function changeMilk(v) {
+  milkCount = Math.max(0, milkCount+v);
+  localStorage.setItem('mahdi_milk_'+today.toDateString(), milkCount);
+  document.getElementById('milkCount').textContent = milkCount;
+}
+if(document.getElementById('milkCount')) document.getElementById('milkCount').textContent = milkCount;
+
+let expenses = JSON.parse(localStorage.getItem('mahdi_expenses_'+today.toDateString())||'[]');
+function addExpense() {
+  const desc = document.getElementById('expDesc').value.trim();
+  const amt = parseInt(document.getElementById('expAmt').value)||0;
+  if(!desc||!amt) return;
+  expenses.push({desc,amt,time:getTime()});
+  localStorage.setItem('mahdi_expenses_'+today.toDateString(),JSON.stringify(expenses));
+  document.getElementById('expDesc').value='';
+  document.getElementById('expAmt').value='';
+  renderExpenses();
+}
+function renderExpenses() {
+  const el = document.getElementById('expList');
+  if(!el) return;
+  el.innerHTML = expenses.map((e,i)=>`
+    <div class="log-item">
+      <div><div style="font-size:0.85rem;">${e.desc}</div><div style="font-size:0.72rem;color:var(--dim);">${e.time}</div></div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span style="color:var(--gold);font-weight:700;">${e.amt.toLocaleString()} د</span>
+        <button class="ldel" onclick="delExpense(${i})">✕</button>
+      </div>
+    </div>`).join('');
+  const total = expenses.reduce((s,e)=>s+e.amt,0);
+  const el2 = document.getElementById('expTotal');
+  if(el2) el2.textContent = total.toLocaleString();
+}
+function delExpense(i) {
+  expenses.splice(i,1);
+  localStorage.setItem('mahdi_expenses_'+today.toDateString(),JSON.stringify(expenses));
+  renderExpenses();
+}
+renderExpenses();
+
+// ─── FIREBASE (loaded via separate module script) ──────────
+function autoSave() { if(window._fbSave) window._fbSave(); }
+function toggleAuth() { if(window._fbToggleAuth) window._fbToggleAuth(); }
+
+if(window.__MAHDI_DATA__) {
+  const d=window.__MAHDI_DATA__;
+  if(d.fasts!==undefined) fasts=d.fasts;
+  if(d.prayerCounts) prayerCounts=d.prayerCounts;
+  if(d.checks) checks=d.checks;
+  if(d.sexLog) sexLog=d.sexLog;
+  if(d.dailyProgress) dailyProgress=d.dailyProgress;
+  if(d.selectedTasks) selectedTasks=d.selectedTasks;
+  localStorage.setItem('mahdi_fasts',String(fasts));
+  localStorage.setItem('mahdi_prayer_counts',JSON.stringify(prayerCounts));
+  localStorage.setItem('mahdi_checks_'+today.toDateString(),JSON.stringify(checks));
+  localStorage.setItem('mahdi_sex',JSON.stringify(sexLog));
+  localStorage.setItem('mahdi_daily_progress',JSON.stringify(dailyProgress));
+  localStorage.setItem('mahdi_selected_tasks',JSON.stringify(selectedTasks));
+  updF();renderPrayerGrid();renderChecks();renderSexLog('sexLogList');renderSexLog('ejLogDetailed');renderSexStats();renderProgressChart();
+}
+
+function clearDiary() {
+  if(!confirm('متأكد؟ كل البيانات راح تُمسح')) return;
+  ['mahdi_fasts','mahdi_prayer_counts','mahdi_sex','mahdi_daily_progress','mahdi_selected_tasks'].forEach(k=>localStorage.removeItem(k));
+  fasts=8; prayerCounts=[...PRAYER_DEFAULTS]; sexLog=[]; dailyProgress=[];
+  Object.keys(checks).forEach(k=>checks[k]=false);
+  saveChecks();
+  updF();renderPrayerGrid();renderChecks();renderSexLog('sexLogList');renderSexLog('ejLogDetailed');renderSexStats();renderProgressChart();
+}
+
+</script>
+
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDayUyiF5tx6F5Gda_gDGnmugIAGVa2wCo",
+  authDomain: "takhtitaw.firebaseapp.com",
+  projectId: "takhtitaw",
+  storageBucket: "takhtitaw.firebasestorage.app",
+  messagingSenderId: "611329223128",
+  appId: "1:611329223128:web:1f11256a57e6e147b62aad"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const auth = getAuth(fbApp);
+const db = getFirestore(fbApp);
+let currentUser = null;
+let _signingIn = false;
+
+function updateAuthUI(user) {
+  const btn = document.getElementById('authBtn');
+  const info = document.getElementById('authInfo');
+  _signingIn = false;
+  if(user) {
+    currentUser = user;
+    if(btn) btn.textContent = '🚪 خروج';
+    if(info) info.textContent = '✅ ' + user.email;
+    loadFromFirebase();
+  } else {
+    currentUser = null;
+    if(btn) btn.textContent = '🔑 دخول Google';
+    if(info) info.textContent = '⚠️ غير مسجل — محلي فقط';
+  }
+}
+
+window._fbToggleAuth = async function() {
+  if(currentUser) {
+    await signOut(auth);
+    return;
+  }
+  if(_signingIn) return; // منع الضغط المزدوج
+  _signingIn = true;
+  const info = document.getElementById('authInfo');
+  const btn = document.getElementById('authBtn');
+  if(info) info.textContent = '⏳ جاري تسجيل الدخول...';
+  if(btn) btn.disabled = true;
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    await signInWithPopup(auth, provider);
+  } catch(e) {
+    _signingIn = false;
+    if(btn) btn.disabled = false;
+    if(e.code === 'auth/popup-blocked') {
+      if(info) info.textContent = '❌ المتصفح منع النافذة — اسمح بالـ popups';
+      alert('⚠️ المتصفح منع نافذة Google.\n\nافتح الإعدادات وسمح بالـ Popups لهذا الموقع، ثم حاول مرة ثانية.');
+    } else if(e.code === 'auth/cancelled-popup-request' || e.code === 'auth/popup-closed-by-user') {
+      if(info) info.textContent = '⚠️ غير مسجل — محلي فقط';
+    } else {
+      if(info) info.textContent = '❌ خطأ: ' + e.code;
+      console.error(e);
+    }
+  }
+};
+
+window._fbSave = async function() {
+  if(!currentUser) return;
+  try {
+    const data = {
+      fasts, prayerCounts, checks,
+      sexLog, dailyProgress, selectedTasks,
+      savedAt: new Date().toISOString()
+    };
+    await setDoc(doc(db,'users',currentUser.uid), data);
+  } catch(e) { console.error('Save error:',e); }
+};
+
+async function loadFromFirebase() {
+  if(!currentUser) return;
+  try {
+    const snap = await getDoc(doc(db,'users',currentUser.uid));
+    if(snap.exists()) {
+      const d = snap.data();
+      if(d.fasts!==undefined) { fasts=d.fasts; localStorage.setItem('mahdi_fasts',String(d.fasts)); }
+      if(d.prayerCounts) { prayerCounts=d.prayerCounts; localStorage.setItem('mahdi_prayer_counts',JSON.stringify(d.prayerCounts)); }
+      if(d.checks) { checks=d.checks; localStorage.setItem('mahdi_checks_'+today.toDateString(),JSON.stringify(d.checks)); }
+      if(d.sexLog) { sexLog=d.sexLog; localStorage.setItem('mahdi_sex',JSON.stringify(d.sexLog)); }
+      if(d.dailyProgress) { dailyProgress=d.dailyProgress; localStorage.setItem('mahdi_daily_progress',JSON.stringify(d.dailyProgress)); }
+      if(d.selectedTasks) { selectedTasks=d.selectedTasks; localStorage.setItem('mahdi_selected_tasks',JSON.stringify(d.selectedTasks)); }
+      updF(); renderPrayerGrid(); renderChecks();
+      renderSexLog('sexLogList'); renderSexLog('ejLogDetailed'); renderSexStats();
+      renderProgressChart();
+      const el = document.getElementById('authInfo');
+      if(el) el.textContent = '✅ بياناتك من السحابة ☁️ — ' + new Date(d.savedAt||Date.now()).toLocaleDateString('ar-IQ');
+    } else {
+      const el = document.getElementById('authInfo');
+      if(el) el.textContent = '✅ مسجّل — لا بيانات سابقة بعد';
+    }
+  } catch(e) { console.error('Load error:',e); }
+}
+
+onAuthStateChanged(auth, updateAuthUI);
+</script>
+
+<script>
+// ─── SERVICE WORKER (PWA offline) ──────────────────────────
+if('serviceWorker' in navigator) {
+  const swCode = `
+const CACHE = 'takhtitaw-v1';
+const URLS = [
+  'https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap',
+  'https://fonts.gstatic.com'
+];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => {
+    try { return c.addAll(URLS); } catch(err) { return Promise.resolve(); }
+  }));
+  self.skipWaiting();
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys =>
+    Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))
+  ));
+  self.clients.claim();
+});
+self.addEventListener('fetch', e => {
+  // الـ Firebase requests تمشي للنت دائماً
+  if(e.request.url.includes('firebase') || e.request.url.includes('google')) {
+    return;
+  }
+  e.respondWith(
+    caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+      if(res.ok) {
+        const clone = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, clone));
+      }
+      return res;
+    }).catch(() => cached))
+  );
+});
+`;
+  const blob = new Blob([swCode], {type:'application/javascript'});
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).then(reg => {
+    console.log('SW registered ✅');
+  }).catch(e => console.log('SW error (file:// غير مدعوم):', e.message));
+}
+
+// زر تثبيت التطبيق
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById('installBtn');
+  if(btn) btn.style.display = 'block';
+});
+
+window.installApp = async function() {
+  if(!deferredPrompt) {
+    alert('لتثبيت التطبيق:\nافتح القائمة ⋮ ← "إضافة إلى الشاشة الرئيسية"');
+    return;
+  }
+  deferredPrompt.prompt();
+  const {outcome} = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  if(outcome === 'accepted') {
+    const btn = document.getElementById('installBtn');
+    if(btn) btn.style.display = 'none';
+  }
+};
+
+window.addEventListener('appinstalled', () => {
+  const btn = document.getElementById('installBtn');
+  if(btn) btn.style.display = 'none';
+});
+</script>
+</body>
+</html>
